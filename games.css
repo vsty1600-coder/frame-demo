@@ -5,9 +5,9 @@
 .frame-games .game-layout { display:grid; grid-template-columns:minmax(0,2fr) minmax(14rem,1fr); gap:1rem; }
 .frame-games .game-stage,.frame-games .game-console { border:1px solid var(--game-edge); border-radius:1rem; min-width:0; background:var(--game-bg); }
 .frame-games .game-stage { position:relative; isolation:isolate; overflow:hidden; min-height:24rem; display:flex; flex-direction:column; padding:clamp(.9rem,3vw,1.5rem); }
-.frame-games .game-stage-head { display:flex; justify-content:space-between; align-items:center; gap:1rem; }
-.frame-games .game-stage-head h1 { margin:0; font-size:clamp(1.4rem,4vw,2.25rem); color:var(--game-ink); }
-.frame-games .game-factor { font:700 clamp(1.75rem,5vw,3rem)/1 monospace; color:#e0b6ff; text-shadow:0 0 1.5rem #9d4de4; }
+.frame-games .game-stage-head { display:flex; justify-content:space-between; align-items:center; gap:.65rem; flex-wrap:wrap; }
+.frame-games .game-stage-head h1 { margin:0; font-size:clamp(1.4rem,4vw,2.25rem); color:var(--game-ink); white-space:nowrap; }
+.frame-games .game-factor { font:700 clamp(1.5rem,4.5vw,2.5rem)/1 monospace; white-space:nowrap; color:#e0b6ff; text-shadow:0 0 1.5rem #9d4de4; }
 .frame-games .game-round-status { margin:auto 0 0; color:#e6d6fa; font-size:.85rem; padding-top:.75rem; }
 .frame-games .game-rocket-scene { position:absolute; z-index:-1; inset:0; overflow:hidden; background:radial-gradient(ellipse at 28% 95%,#372158 0%,transparent 55%),linear-gradient(155deg,#1b102c,#0e0a1b); }
 .frame-games .game-stars { position:absolute; inset:0; opacity:.6; background-image:radial-gradient(circle,#e6d3ff 1px,transparent 2px),radial-gradient(circle,#a975e7 1px,transparent 2px); background-size:47px 59px,73px 91px; background-position:22px 31px,0 12px; }

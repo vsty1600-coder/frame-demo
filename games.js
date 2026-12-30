@@ -67,7 +67,7 @@
       if (active && mineBet) return ['Забрать выигрыш', game === 'rocket' || snapshot.revealed.length > 0, 'cashout'];
       if (active) return ['Раунд идёт', false, ''];
       if (snapshot.phase === 'lobby' && mineBet) return ['Ставка принята', false, ''];
-      return [game === 'rocket' ? 'Войти в раунд' : 'Начать раунд', true, 'join'];
+      return [game === 'rocket' ? 'Запустить ракету' : 'Начать раунд', true, 'join'];
     };
 
     const render = () => {
@@ -145,7 +145,7 @@
       }
       put(el('h1'), labels[game]);
       put(el('.game-description'), game === 'rocket'
-        ? 'Общий запуск через 10 секунд после первой ставки. Заберите выигрыш до крушения.'
+        ? 'Ракета стартует через 10 секунд после ставки. Заберите выигрыш до крушения.'
         : 'На поле спрятаны три мины. Открывайте безопасные клетки и забирайте выигрыш в любой момент после первой находки.');
       put(error, '');
       render();
@@ -160,14 +160,14 @@
       const seconds = live ? Math.max(0, now - snapshot.starts) : 0;
       const factor = live ? Math.exp(.105 * seconds) : (snapshot?.multiplier || 100) / 100;
       const stageText = phase === 'lobby'
-        ? `Старт через ${Math.max(0, Math.ceil(snapshot.starts - now))} с · участников ${snapshot.players}`
+        ? `Старт через ${Math.max(0, Math.ceil(snapshot.starts - now))} с`
         : phase === 'active'
           ? snapshot.payout != null ? `Получено ${pretty.format(snapshot.payout)} 💰`
-            : game === 'rocket' ? `В полёте · участников ${snapshot.players}` : `Открыто безопасных клеток · ${snapshot.revealed.length}`
+            : game === 'rocket' ? `В полёте` : `Открыто безопасных клеток · ${snapshot.revealed.length}`
           : phase === 'ended'
             ? snapshot.payout != null ? `Получено ${pretty.format(snapshot.payout)} 💰`
               : ({ crash: 'Ракета разбилась', mine: 'Открыта мина', expired: 'Время раунда истекло' }[snapshot.result] || 'Раунд завершён')
-            : phase === 'idle' ? 'Введите ставку, чтобы начать' : 'Соединение с сервером…';
+            : phase === 'idle' ? 'Введите ставку, чтобы начать' : 'Загрузка игры…';
       put(status, stageText);
       put(el('.game-factor'), `×${factor.toFixed(2)}`);
       stage.style.setProperty('--flight', Math.min(seconds / 14, 1));
